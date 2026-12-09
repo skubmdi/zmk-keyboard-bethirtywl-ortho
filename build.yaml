@@ -1,8 +1,8 @@
 include:
-  - board: acdb
+  - board: usu_aoba@0.0.0
     shield: bethirtywl_ortho
     snippet: studio-rpc-usb-uart
     artifact-name: bethirtywl_ortho
-  - board: acdb
+  - board: usu_aoba@0.0.0
     shield: settings_reset
     artifact-name: settings_reset
