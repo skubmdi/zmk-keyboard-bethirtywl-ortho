@@ -1,0 +1,373 @@
+layout: {zmk_keyboard: bethirtywl_ortho}
+layers:
+  qwerty:
+  - {t: 🔇, h: ctrl2}
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - ;+
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - ',<'
+  - .>
+  - /?
+  - ''
+  - ''
+  - {t: ↹, h: number}
+  - {t: ␣, h: function}
+  - {t: 半/全, h: ctrl1}
+  - {t: ⏎, h: function}
+  - {t: ⇧↹, h: number}
+  - ''
+  - ''
+  dvorak:
+  - {t: ▽, type: trans}
+  - /?
+  - ',<'
+  - .>
+  - P
+  - Y
+  - F
+  - G
+  - C
+  - R
+  - L
+  - A
+  - O
+  - E
+  - U
+  - I
+  - D
+  - H
+  - T
+  - N
+  - S
+  - ;+
+  - Q
+  - J
+  - K
+  - X
+  - B
+  - M
+  - W
+  - V
+  - Z
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  colemak:
+  - {t: ▽, type: trans}
+  - Q
+  - W
+  - F
+  - P
+  - G
+  - J
+  - L
+  - U
+  - Y
+  - ;+
+  - A
+  - R
+  - S
+  - T
+  - D
+  - H
+  - N
+  - E
+  - I
+  - O
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - K
+  - M
+  - ',<'
+  - .>
+  - /?
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  eucalyn:
+  - {t: ▽, type: trans}
+  - Q
+  - W
+  - ',<'
+  - .>
+  - ;+
+  - M
+  - R
+  - D
+  - Y
+  - P
+  - A
+  - O
+  - E
+  - I
+  - U
+  - G
+  - T
+  - K
+  - S
+  - N
+  - Z
+  - X
+  - C
+  - V
+  - F
+  - B
+  - H
+  - J
+  - L
+  - /?
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  function:
+  - {t: ▽, type: trans}
+  - ⎋
+  - F2
+  - F3
+  - F4
+  - F5
+  - -=
+  - ^~
+  - \|
+  - {t: ⭿, h: ⌘}
+  - {t: ⌦, h: ⌃}
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - ←
+  - ↓
+  - ↑
+  - →
+  - {t: ⌫, h: ⇧}
+  - ⎙
+  - ⇳
+  - ⎉
+  - F11
+  - F12
+  - ⇤
+  - ⤒
+  - ⤓
+  - ⇥
+  - {t: ≣, h: ⌥}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {type: held alternate}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  number:
+  - {t: ▽, type: trans}
+  - 1!
+  - 2"
+  - 3#
+  - 4$
+  - 5%
+  - ⇧1!
+  - ⇧2"
+  - ⇧3#
+  - ⇧4$
+  - ⇧5%
+  - 6&
+  - 7'
+  - 8(
+  - 9)
+  - '0'
+  - ⇧6&
+  - ⇧7'
+  - ⇧8(
+  - ⇧9)
+  - :*
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - '@`'
+  - '[{'
+  - ']}'
+  - \_
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held alternate}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  ctrl1:
+  - {t: ▽, type: trans}
+  - 🔊
+  - ←⌘
+  - ⌘ ↓
+  - ↑ ⌘
+  - ⌘→
+  - ←⌘
+  - ⌘ ↓
+  - ↑ ⌘
+  - ⌘→
+  - 🔊
+  - 🔉
+  - ←⌘^
+  - ←⌘⇧
+  - ⇧⌘→
+  - ⌃⌘→
+  - ←⌘^
+  - ←⌘⇧
+  - ⇧⌘→
+  - ⌃⌘→
+  - 🔉
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  ctrl2:
+  - {type: held}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ᛒ0
+  - ᛒ1
+  - ᛒ2
+  - ᛒ3
+  - ᛒ4
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ᛒx
+  - {t: qwerty, h: toggle}
+  - {t: dvorak, h: toggle}
+  - {t: colemak, h: toggle}
+  - {t: eucalyn, h: toggle}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+combos:
+- p: [1, 11, 21]
+  k: boot
+- p: [1, 2]
+  k: ᛒ/ψ
+- p: [17, 18]
+  k: Mouse Left
+- p: [18, 19]
+  k: Mouse Right
+- p: [27, 28]
+  k: Mouse Back
+- p: [28, 29]
+  k: Mouse Forward
+- p: [17, 18, 19]
+  k: Double Click
+- p: [27, 28, 29]
+  k: Triple Click
+- p: [17, 19]
+  k: Mouse Wheel
+- p: [11, 21]
+  k: 🔇
+- p: [11, 12]
+  k: ⌃
+- p: [12, 13]
+  k: ⇧
+- p: [13, 14]
+  k: ⌥
+- p: [13, 15]
+  k: ⌘
+- p: [11, 12, 13]
+  k: ^⇧
+- p: [12, 13, 14]
+  k: ⇧⌥
+- p: [14, 15]
+  k: ⌥⌘
+- p: [12, 15]
+  k: ⇧⌘
+- p: [11, 15]
+  k: ^⌘
+- p: [11, 14]
+  k: ^⌥
+- p: [11, 12, 13, 14]
+  k: ^⇧⌥

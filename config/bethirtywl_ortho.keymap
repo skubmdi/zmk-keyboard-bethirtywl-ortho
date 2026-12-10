@@ -7,10 +7,13 @@
 #include <input/processors.dtsi>
 
 #define QWERTY	0
-#define FUNC	1
-#define NUMB	2
-#define WIN		3
-#define BLE		4
+#define DVORAK	1
+#define COLEMAK	2
+#define EUCALYN	3
+#define FUNC	4
+#define NUMB	5
+#define CTRL1	6
+#define CTRL2	7
 
 #define COMBO(NAME, TM, POS, BIND) NAME {\
 	slow-release; timeout-ms = <TM>;\
@@ -47,12 +50,6 @@
 		MACRO(mkp_2mb1, <&macro_tap &mkp MB1 &mkp MB1>);
 		MACRO(mkp_3mb1, <&macro_tap &mkp MB1 &mkp MB1 &mkp MB1>);
 		
-		MACRO_ONE_PARAM(bt_clr
-			, <&macro_param_1to2>
-			, <&macro_tap &bt BT_SEL MACRO_PLACEHOLDER>
-			, <&macro_tap &bt BT_CLR>
-		);
-
 		MACRO_TWO_PARAM(hkp
 			, <&macro_param_1to1>, <&macro_press &kp MACRO_PLACEHOLDER>
 			, <&macro_param_2to1>, <&macro_press &kp MACRO_PLACEHOLDER>
@@ -66,17 +63,39 @@
 		
 		compatible = "zmk,keymap";
 		qwerty {
-			bindings = <
-				&lt BLE C_MUTE
+			bindings = <&lt CTRL2 C_MUTE
 				&kp Q	&kp W	&kp E			&kp R			&kp T	&kp Y		&kp U			&kp I				&kp O	&kp P
 				&kp A	&kp S	&kp D			&kp F			&kp G	&kp H		&kp J			&kp K				&kp L	&kp SEMI
 				&kp Z	&kp X	&kp C			&kp V			&kp B	&kp N		&kp M			&kp COMMA			&kp DOT	&kp SLASH
-				&none	&none	&lt NUMB TAB	&lt FUNC SPACE	&lt WIN GRAVE		&lt FUNC ENTER	&lt NUMB RS(TAB)	&none	&none
+				&none	&none	&lt NUMB TAB	&lt FUNC SPACE	&lt CTRL1 GRAVE		&lt FUNC ENTER	&lt NUMB RS(TAB)	&none	&none
+			>;
+		};
+		dvorak {
+			bindings = <&trans
+				&kp SLASH	&kp COMMA	&kp DOT		&kp P	&kp Y	&kp F	&kp G	&kp C	&kp R	&kp L
+				&kp A		&kp O		&kp E		&kp U	&kp I	&kp D	&kp H	&kp T	&kp N	&kp S
+				&kp SEMI	&kp Q		&kp J		&kp K	&kp X	&kp B	&kp M	&kp W	&kp V	&kp Z
+				&trans		&trans		&trans		&trans			&trans	&trans	&trans	&trans	&trans
+			>;
+		};
+		colemak {
+			bindings = <&trans
+				&kp Q	&kp W	&kp F	&kp P	&kp G	&kp J	&kp L	&kp U		&kp Y	&kp SEMI
+				&kp A	&kp R	&kp S	&kp T	&kp D	&kp H	&kp N	&kp E		&kp I	&kp O
+				&kp Z	&kp X	&kp C	&kp V	&kp B	&kp K	&kp M	&kp COMMA	&kp DOT	&kp SLASH
+				&trans	&trans	&trans	&trans	&trans			&trans	&trans		&trans	&trans
+			>;
+		};
+		eucalyn {
+			bindings = <&trans
+				&kp Q	&kp W	&kp COMMA	&kp DOT		&kp SEMI	&kp M	&kp R	&kp D	&kp Y	&kp P
+				&kp A	&kp O	&kp E		&kp I		&kp U		&kp G	&kp T	&kp K	&kp S	&kp N
+				&kp Z	&kp X	&kp C		&kp V		&kp F		&kp B	&kp H	&kp J	&kp L	&kp SLASH
+				&trans	&trans	&trans		&trans		&trans				&trans	&trans	&trans	&trans
 			>;
 		};
 		function {
-			bindings = <
-				&trans
+			bindings = <&trans
 				&kp ESC		&kp F2		&kp F3			&kp F4		&kp F5		&kp MINUS	&kp EQUAL	&kp INT3	&mt RGUI INS	&mt RCTRL DEL
 				&kp F6		&kp F7		&kp F8			&kp F9		&kp F10		&kp LEFT	&kp DOWN	&kp UP		&kp RIGHT		&mt RSHFT BSPC
 				&kp PSCRN	&kp SLCK	&kp PAUSE_BREAK	&kp F11		&kp F12		&kp HOME	&kp PG_DN	&kp PG_UP	&kp END			&mt RALT K_APP
@@ -84,30 +103,29 @@
 			>;
 		};
 		number {
-			bindings = <
-				&trans
+			bindings = <&trans
 				&kp N1	&kp N2	&kp N3	&kp N4	&kp N5	&kp LS(N1)	&kp LS(N2)	&kp LS(N3)	&kp LS(N4)	&kp LS(N5)
 				&kp N6	&kp N7	&kp N8	&kp N9	&kp N0	&kp LS(N6)	&kp LS(N7)	&kp LS(N8)	&kp LS(N9)	&kp SQT
 				&none	&none	&none 	&none   &none	&none		&kp LBKT	&kp RBKT	&kp NUHS	&kp INT1
 				&trans	&trans	&trans	&trans	&trans				&trans		&trans		&trans		&trans
 			>;
 		};
-		win {
-			bindings = <
-				&trans
-				&none	&none 	&none   &none	&none	&hkp RWIN LEFT		&hkp RWIN DOWN		&hkp RWIN UP		&hkp RWIN RIGHT		&kp C_VOL_UP
-				&none	&none 	&none   &none	&none	&hkp RC(RGUI) LEFT	&hkp RS(RGUI) LEFT	&hkp RS(RGUI) RIGHT	&hkp RC(RGUI) RIGHT	&kp C_VOL_DN
-				&none	&none 	&none   &none	&none	&none				&none				&none				&none				&none
-				&trans	&trans	&trans	&trans	&trans						&trans				&trans				&trans				&trans
+		ctrl1 {
+			bindings = <&trans
+				&kp C_VOL_UP		&hkp RWIN LEFT		&hkp RWIN DOWN		&hkp RWIN UP		&hkp RWIN RIGHT		
+				&hkp RWIN LEFT		&hkp RWIN DOWN		&hkp RWIN UP		&hkp RWIN RIGHT		&kp C_VOL_UP
+				&kp C_VOL_DN		&hkp RC(RGUI) LEFT	&hkp RS(RGUI) LEFT	&hkp RS(RGUI) RIGHT	&hkp RC(RGUI) RIGHT
+				&hkp RC(RGUI) LEFT	&hkp RS(RGUI) LEFT	&hkp RS(RGUI) RIGHT	&hkp RC(RGUI) RIGHT	&kp C_VOL_DN
+				&none	&none 	&none   &none	&none	&none	&none	&none	&none	&none
+				&trans	&trans	&trans	&trans	&trans	&trans	&trans	&trans	&trans
 			>;
 		};
-		ble {
-			bindings = <
-				&trans
-				&bt BT_SEL 0	&bt BT_SEL 1	&bt BT_SEL 2	&bt BT_SEL 3	&bt BT_SEL 4	&none	&none 	&none   &none	&none
-				&bt_clr 0		&bt_clr 1		&bt_clr 2		&bt_clr 3		&bt_clr 4		&none	&none 	&none   &none	&none
-				&none			&none			&none			&none			&none			&none	&none 	&none   &none	&none
-				&trans			&trans			&trans			&trans			&trans					&trans	&trans	&trans	&trans
+		ctrl2 {
+			bindings = <&trans
+				&none	&none 	&none   &none	&none	&bt BT_SEL 0	&bt BT_SEL 1	&bt BT_SEL 2	&bt BT_SEL 3	&bt BT_SEL 4
+				&none	&none 	&none   &none	&none	&bt	BT_CLR		&to QWERTY		&to DVORAK		&to COLEMAK	&to EUCALYN
+				&none	&none 	&none   &none	&none	&none			&none			&none			&none			&none
+				&trans	&trans	&trans	&trans			&trans			&trans			&trans			&trans			&trans
 			>;
 		};
 	};
